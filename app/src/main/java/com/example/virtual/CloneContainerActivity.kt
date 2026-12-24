@@ -74,12 +74,11 @@ import java.io.File
 
 /**
  * Multi-process Container Task Activity (:p0 .. :p11).
- * Launches installed cloned apps via PackageManager.getLaunchIntentForPackage(...)
- * inside separate container tasks with dedicated per-userId on-disk data folders
+ * Launches installed cloned apps inside the isolated SpaceCore virtualization engine
+ * (com.fvbox.lib.FCore) with dedicated per-userId on-disk data folders
  * instead of using a WebView or opening a web browser.
  */
 abstract class BaseCloneContainerActivity : ComponentActivity() {
-
     private var hasAutoLaunched = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,7 +100,8 @@ abstract class BaseCloneContainerActivity : ComponentActivity() {
         val pid = Process.myPid()
         val appInstalled = packageName.isNotBlank() &&
             packageName != this.packageName &&
-            packageManager.getLaunchIntentForPackage(packageName) != null
+            (com.fvbox.lib.FCore.get().isInstalled(packageName, userId) ||
+                packageManager.getLaunchIntentForPackage(packageName) != null)
 
         val launchedOnStart = if (!hasAutoLaunched && savedInstanceState == null && appInstalled) {
             hasAutoLaunched = true
@@ -166,19 +166,12 @@ abstract class BaseCloneContainerActivity : ComponentActivity() {
         isolatedPath: String
     ): Boolean {
         if (targetPackage.isBlank() || targetPackage == packageName) return false
-        val launchIntent = packageManager.getLaunchIntentForPackage(targetPackage) ?: return false
-
         return runCatching {
-            launchIntent.addFlags(
-                Intent.FLAG_ACTIVITY_NEW_DOCUMENT or
-                    Intent.FLAG_ACTIVITY_MULTIPLE_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP
-            )
-            launchIntent.putExtra(VirtualSandboxEngine.EXTRA_VIRTUAL_USER_ID, userId)
-            launchIntent.putExtra(VirtualSandboxEngine.EXTRA_VIRTUAL_PROCESS_SLOT, processSlot)
-            launchIntent.putExtra(VirtualSandboxEngine.EXTRA_CUSTOM_NAME, customName)
-            launchIntent.putExtra(VirtualSandboxEngine.EXTRA_ISOLATED_DATA_PATH, isolatedPath)
-            startActivity(launchIntent)
+            val core = com.fvbox.lib.FCore.get()
+            if (!core.isInstalled(targetPackage, userId)) {
+                core.installPackageAsUser(targetPackage, userId)
+            }
+            core.launchApk(targetPackage, userId)
             true
         }.getOrDefault(false)
     }
