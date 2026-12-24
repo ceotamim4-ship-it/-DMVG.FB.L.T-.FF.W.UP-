@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Normal install-time permission for isolated WebView login containers (Play Protect safe) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Audio Capture & Virtual Mic DSP Booster -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- Camera Proxy for Cloned Apps -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Floating Overlays & Foreground Service (No Accessibility/Storage Play Protect triggers) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Scoped package visibility to discover real installed apps for cloning (Play Protect safe) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.INFO" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".TwinSpaceApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MyApplication">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.aistudio.twinspace.ACTION_LAUNCH_CLONE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 12 Strictly Isolated Multi-Process Clone Container Activities (:p0 .. :p11) -->
+        <activity
+            android:name=".virtual.CloneContainerActivityP0"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p0"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP1"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p1"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP2"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p2"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP3"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p3"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP4"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p4"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP5"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p5"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP6"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p6"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP7"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p7"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP8"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p8"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP9"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p9"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP10"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p10"
+            android:theme="@style/Theme.MyApplication" />
+        <activity
+            android:name=".virtual.CloneContainerActivityP11"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard"
+            android:documentLaunchMode="always"
+            android:exported="false"
+            android:process=":p11"
+            android:theme="@style/Theme.MyApplication" />
+
+        <!-- Foreground service managing floating Booster icon and control bar -->
+        <service
+            android:name=".service.TwinSpaceOverlayService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <service
+            android:name=".service.FloatingMasterJoinService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- Unchanged FileProvider for APK Download / Google Drive Share -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,6 @@
+{
+  "name": "★DMVG.FB.L.T.FF.W.UP★",
+  "description": "Multi-instance Android app cloner and virtual sandbox with isolated storage, 3.5s long-press shortcuts, floating microphone DSP booster, APK exporter, and call automation overlay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
