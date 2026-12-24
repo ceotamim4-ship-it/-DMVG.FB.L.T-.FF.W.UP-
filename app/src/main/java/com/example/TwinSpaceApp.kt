@@ -21,10 +21,14 @@ class AppContainer(application: Application) {
         )
     }
 }
-
 class TwinSpaceApp : Application() {
     lateinit var container: AppContainer
         private set
+
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(base)
+        com.fvbox.lib.FCore.get().init(base)
+    }
 
     override fun onCreate() {
         super.onCreate()
