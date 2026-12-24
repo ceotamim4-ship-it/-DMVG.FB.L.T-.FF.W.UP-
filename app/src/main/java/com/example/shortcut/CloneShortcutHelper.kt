@@ -18,19 +18,18 @@ import com.example.data.db.CloneInstanceEntity
 import com.example.virtual.VirtualSandboxEngine
 
 object CloneShortcutHelper {
-
     const val EXTRA_TARGET_CLONE_PACKAGE = "TARGET_CLONE_PACKAGE"
     const val EXTRA_CLONE_USER_ID = "CLONE_USER_ID"
 
-    data class PinResult(val success: Boolean, val message: String
-    fun buildPinIntent(context: Context, pkg: String, uid: Int): Intent {
-        return Intent(context, MainActivity::class.java).apply {
-            action = Intent.ACTION_VIEW
+    data class PinResult(val success: Boolean, val message: String)
+
+    fun buildPinIntent(context: Context, pkg: String, uid: Int): Intent =
+        Intent(context, MainActivity::class.java).apply {
+            action = VirtualSandboxEngine.ACTION_LAUNCH_CLONE
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             putExtra(EXTRA_TARGET_CLONE_PACKAGE, pkg)
             putExtra(EXTRA_CLONE_USER_ID, uid)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         }
-    }
 
     fun requestPinCloneShortcut(context: Context, clone: CloneInstanceEntity): PinResult {
         if (!ShortcutManagerCompat.isRequestPinShortcutSupported(context)) {
